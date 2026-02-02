@@ -1,8 +1,9 @@
 # frozen_string_literal: true
-# MySQL adapter for fetching database size details
+
 module Db
   module Details
     module Adapters
+      # MySQL adapter for fetching database size details
       class Mysql
         def initialize(connection)
           @connection = connection

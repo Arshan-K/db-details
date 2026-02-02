@@ -6,6 +6,7 @@ require "db/details/adapters/postgres"
 
 module Db
   module Details
+    # Orchestrates execution of db-details report
     class Runner
       def call
         connection = ActiveRecord::Base.connection

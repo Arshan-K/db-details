@@ -1,9 +1,10 @@
 # frozen_string_literal: true
-# Main namespace for db-details gem
+
 require_relative "details/version"
 require_relative "details/runner"
 
 module Db
+  # Main namespace for db-details gem
   module Details
     class Error < StandardError; end
 

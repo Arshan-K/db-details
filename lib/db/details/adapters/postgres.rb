@@ -1,9 +1,9 @@
 # frozen_string_literal: true
-# PostgreSQL adapter for fetching database size details
 
 module Db
   module Details
     module Adapters
+      # PostgreSQL adapter for fetching database size details
       class Postgres
         def initialize(connection)
           @connection = connection
