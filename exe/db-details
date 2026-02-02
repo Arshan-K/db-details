@@ -1,0 +1,41 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require "bundler/setup"
+
+# Try to load Rails environment
+begin
+  require File.expand_path("config/environment", Dir.pwd)
+rescue LoadError
+  puts "\n❌ db-details error"
+  puts "────────────────────────"
+  puts "This command must be run from a Rails application root."
+  puts "Could not load config/environment.rb\n"
+  puts "\n If the issue persists, please contact the gem author.\n"
+  exit 1
+end
+
+require "db/details"
+
+begin
+  result = Db::Details.report
+
+  puts "\n📦 Database Details"
+  puts "────────────────────────"
+  puts "Database : #{result[:database]}"
+  puts "Total    : #{result[:total_size]}"
+  puts "\n📊 Tables"
+  puts "────────────────────────"
+
+  result[:tables].each do |table|
+    puts format("%<name>-25s %<size>10s", name: table[:table], size: table[:size])
+  end
+
+  puts "\n✅ Done\n"
+rescue StandardError => e
+  puts "\n❌ db-details error"
+  puts "────────────────────────"
+  puts e.message
+  puts "\n If the issue persists, please contact the gem author.\n"
+  exit 1
+end
